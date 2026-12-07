@@ -9,15 +9,15 @@ import net.minecraft.world.Heightmap;
 import net.minecraft.world.biome.BiomeKeys;
 import net.solarelixir.solaris.entity.SolarisEntities;
 
-public class ModEntitySpawns {
+public class SolarisEntitySpawns {
     public static void addSpawns() {
         BiomeModifications.addSpawn(BiomeSelectors.includeByKey(BiomeKeys.FOREST, BiomeKeys.FLOWER_FOREST),
                 SpawnGroup.CREATURE, SolarisEntities.TREELING, 15, 1, 1);
         SpawnRestriction.register(SolarisEntities.TREELING, SpawnLocationTypes.ON_GROUND,
                 Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, AnimalEntity::isValidNaturalSpawn);
 
-        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(BiomeKeys.FOREST),
-                SpawnGroup.CREATURE, SolarisEntities.MONSTROSITREE, 2, 1, 1);
+        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(BiomeKeys.FOREST, BiomeKeys.DARK_FOREST),
+                SpawnGroup.CREATURE, SolarisEntities.MONSTROSITREE, 4, 1, 1);
         SpawnRestriction.register(SolarisEntities.MONSTROSITREE, SpawnLocationTypes.ON_GROUND,
                 Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, HostileEntity::canSpawnIgnoreLightLevel);
 

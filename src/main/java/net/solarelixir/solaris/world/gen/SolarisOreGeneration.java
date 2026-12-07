@@ -7,7 +7,7 @@ import net.minecraft.world.biome.BiomeKeys;
 import net.minecraft.world.gen.GenerationStep;
 import net.solarelixir.solaris.world.SolarisPlacedFeatures;
 
-public class ModOreGeneration {
+public class SolarisOreGeneration {
     public static void generateOres() {
         BiomeModifications.addFeature(BiomeSelectors.foundInTheNether(), GenerationStep.Feature.UNDERGROUND_ORES,
                 SolarisPlacedFeatures.RUBY_ORE_PLACED_KEY);
