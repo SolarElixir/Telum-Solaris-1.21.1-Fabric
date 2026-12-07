@@ -2,14 +2,14 @@
 	"schemaVersion": 1,
 	"id": "solaris",
 	"version": "1.0.0a",
-	"name": "Telum Solaris - At Forest's Edge",
+	"name": "Telum Solaris - At the Forest's Edge",
 	"description": "My first ever mod aiming to improve weaponry in Minecraft",
 	"authors": [
 		"SolarElixir"
 	],
 	"contact": {
 		"homepage": "https://github.com/SolarElixir",
-		"sources": "https://github.com/SolarElixir/Telum-Solaris-1.21.0-Fabric"
+		"sources": "https://github.com/SolarElixir/Telum-Solaris-1.21.1-Fabric"
 	},
 	"license": "MIT",
 	"icon": "assets/solaris/icon.png",
@@ -34,6 +34,7 @@
 		"java": ">=21",
 		"fabric-api": "*"
 	},
+
 	"suggests": {
 		"another-mod": "*"
 	}
