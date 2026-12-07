@@ -21,7 +21,6 @@ they are going to be shelved until further notice.
 - Monstrositree now also spawns in dark oak forests
 - Scarlett Haze (Weapon) no longer applies effect stack when the hand is swinging
 
-### Back-end:
+### Back-end:  
 - Reworked the effect giving logic for the Scarlett Haze (weapon)
 - Renamed classes starting with 'Mod' to 'Solaris'
-
