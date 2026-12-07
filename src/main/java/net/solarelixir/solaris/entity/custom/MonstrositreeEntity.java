@@ -114,7 +114,7 @@ public class MonstrositreeEntity extends HostileEntity {
         }
     }
 
-    //Written with the help of Vairosh!
+    //Written with the help of Vairosh
     private void performAttackHitbox() {
         List<Entity> nearbyEntities = this.getWorld().getEntitiesByClass(Entity.class, this.getBoundingBox().expand(3.0D),
                 entity -> entity != this && entity.isAlive());
@@ -135,6 +135,7 @@ public class MonstrositreeEntity extends HostileEntity {
                 this.setupAttackAnimations();
             }
             ++this.handSwingTicks;
+
             if (this.handSwingTicks == this.hitFrame) {
                 performAttackHitbox();
             }

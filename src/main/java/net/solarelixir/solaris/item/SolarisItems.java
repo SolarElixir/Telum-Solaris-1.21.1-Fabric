@@ -110,7 +110,7 @@ public class SolarisItems {
                 tooltip.add(Text.translatable("tooltip.solaris.ruby_armor1"));
                 super.appendTooltip(stack, context, tooltip, type);}});
 
-    //Sapphire
+        //Sapphire
         public static final Item IMPURE_SAPPHIRE_CHUNK = registerItem("impure_sapphire_chunk", new Item(new Item.Settings()));
         public static final Item REFINED_SAPPHIRE = registerItem("refined_sapphire", new Item(new Item.Settings()));
         public static final Item FLAWLESS_SAPPHIRE = registerItem("flawless_sapphire", new Item(new Item.Settings()));
@@ -129,7 +129,7 @@ public class SolarisItems {
             .attributeModifiers(SwordItem.createAttributeModifiers(SolarisToolMaterials.SAPPHIRE, scytheDamage, verySlowAttackSpeed))));
         public static final Item SAPPHIRE_SHIELD = registerItem("sapphire_shield", new ShieldItem(new Item.Settings().maxDamage(2512)));
 
-    //Topaz
+        //Topaz
         public static final Item IMPURE_TOPAZ_CHUNK = registerItem("impure_topaz_chunk", new Item(new Item.Settings()));
         public static final Item REFINED_TOPAZ = registerItem("refined_topaz", new Item(new Item.Settings()));
         public static final Item FLAWLESS_TOPAZ = registerItem("flawless_topaz", new Item(new Item.Settings()));
@@ -148,7 +148,7 @@ public class SolarisItems {
             .attributeModifiers(SwordItem.createAttributeModifiers(SolarisToolMaterials.TOPAZ, scytheDamage, verySlowAttackSpeed))));
 
 
-    //Onyx
+        //Onyx
         public static final Item IMPURE_ONYX_CHUNK = registerItem("impure_onyx_chunk", new Item(new Item.Settings()));
         public static final Item REFINED_ONYX = registerItem("refined_onyx", new Item(new Item.Settings()));
         public static final Item FLAWLESS_ONYX = registerItem("flawless_onyx", new Item(new Item.Settings()));
@@ -175,7 +175,7 @@ public class SolarisItems {
         public static final Item ONYX_BOOTS = registerItem("onyx_boots", new ArmorItem(SolarisArmorMaterials.ONYX_ARMOR_MATERIAL, ArmorItem.Type.BOOTS, new Item.Settings()
                 .maxDamage(ArmorItem.Type.BOOTS.getMaxDamage(42))));
 
-    //Opal
+        //Opal
         public static final Item IMPURE_OPAL_CHUNK = registerItem("impure_opal_chunk", new Item(new Item.Settings()));
         public static final Item REFINED_OPAL = registerItem("refined_opal", new Item(new Item.Settings()));
         public static final Item FLAWLESS_OPAL = registerItem("flawless_opal", new Item(new Item.Settings()));
@@ -194,7 +194,7 @@ public class SolarisItems {
         public static final Item OPAL_SCYTHE = registerItem("opal_scythe", new SwordItem(SolarisToolMaterials.OPAL, new Item.Settings()
                 .attributeModifiers(SwordItem.createAttributeModifiers(SolarisToolMaterials.OPAL, scytheDamage, verySlowAttackSpeed))));
 
-    //Jade
+        //Jade
         public static final Item IMPURE_JADE_CHUNK = registerItem("impure_jade_chunk", new Item(new Item.Settings()));
         public static final Item REFINED_JADE = registerItem("refined_jade", new Item(new Item.Settings()));
         public static final Item FLAWLESS_JADE = registerItem("flawless_jade", new Item(new Item.Settings()));

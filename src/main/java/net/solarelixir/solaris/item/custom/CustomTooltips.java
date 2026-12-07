@@ -9,7 +9,6 @@ import net.solarelixir.solaris.item.SolarisItems;
 import java.util.List;
 
 public class CustomTooltips {
-
     List<Item> hasTooltip = List.of(
             SolarisItems.BLACKWIND_SPEAR
     );

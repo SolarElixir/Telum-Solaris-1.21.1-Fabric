@@ -32,6 +32,7 @@ public final class ItemInventoryVariants {
                 SolarisItems.IRON_LONGSWORD, SolarisItems.IRON_HALBERD,
                 SolarisItems.WOODLAND_LONGSWORD
         ));
+
         Items.addAll(HasIconThirdPerson);
 
         HasIconFirstPerson = List.copyOf(Items);
