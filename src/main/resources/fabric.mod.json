@@ -22,7 +22,7 @@
 			"net.solarelixir.solaris.TelumSolarisDataGenerator"
 		],
 		"client": [
-			"net.solarelixir.solaris.solarisClient"
+          "net.solarelixir.solaris.SolarisClient"
 		]
 	},
 	"mixins": [

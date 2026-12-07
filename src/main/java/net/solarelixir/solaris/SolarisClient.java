@@ -7,7 +7,7 @@ import net.solarelixir.solaris.entity.SolarisEntities;
 import net.solarelixir.solaris.entity.client.*;
 import net.solarelixir.solaris.util.SolarisModelPredicates;
 
-public class solarisClient implements ClientModInitializer {
+public class SolarisClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         SolarisModelPredicates.registerModelPredicates();
