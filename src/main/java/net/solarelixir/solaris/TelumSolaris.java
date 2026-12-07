@@ -39,7 +39,6 @@ public class TelumSolaris implements ModInitializer {
         SolarisStatusEffects.registerEffects();
 
         SolarisEntities.registerModEntities();
-        SolarisEntityLootTableProvider.modifyLootTables();
 
         SolarisWorldGeneration.generateModWorldGen();
 
