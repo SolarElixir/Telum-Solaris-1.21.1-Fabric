@@ -256,7 +256,7 @@ public class SolarisItems {
             tooltip.add(Text.translatable("tooltip.solaris.spacer"));
             super.appendTooltip(stack, context, tooltip, type);}});
 
-    public static final Item ENERGIZED_JADE_SWORD = registerItem("energized_jade_sword", new SwordItem(SolarisToolMaterials.ENERGIZED_JADE, new Item.Settings()
+        public static final Item ENERGIZED_JADE_SWORD = registerItem("energized_jade_sword", new SwordItem(SolarisToolMaterials.ENERGIZED_JADE, new Item.Settings()
                 .attributeModifiers(SwordItem.createAttributeModifiers(SolarisToolMaterials.ENERGIZED_JADE, swordDamage, mediumAttackSpeed))));
 
         public static final Item ENERGIZED_JADE_HELMET = registerItem("energized_jade_helmet", new SolarisArmorItem(SolarisArmorMaterials.ENERGIZED_JADE_ARMOR_MATERIAL, ArmorItem.Type.HELMET, new Item.Settings()
