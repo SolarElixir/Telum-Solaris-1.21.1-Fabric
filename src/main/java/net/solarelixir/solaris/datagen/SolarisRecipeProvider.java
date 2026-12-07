@@ -9,7 +9,7 @@ import net.minecraft.item.ItemConvertible;
 import net.minecraft.item.Items;
 import net.minecraft.recipe.book.RecipeCategory;
 import net.minecraft.registry.RegistryWrapper;
-import net.solarelixir.solaris.block.ModBlocks;
+import net.solarelixir.solaris.block.SolarisBlocks;
 import net.solarelixir.solaris.item.SolarisItems;
 
 import java.util.List;
@@ -113,7 +113,7 @@ public class SolarisRecipeProvider extends FabricRecipeProvider {
         //Jade items, blocks and weapons
         List<ItemConvertible> REFINED_JADE_BLASTING = List.of(SolarisItems.IMPURE_JADE_CHUNK);
         offerBlasting(exporter, REFINED_JADE_BLASTING, RecipeCategory.MISC, SolarisItems.REFINED_JADE, 0.25f, 200, "jade_refining");
-        offerReversibleCompactingRecipes(exporter, RecipeCategory.BUILDING_BLOCKS, SolarisItems.FLAWLESS_JADE, RecipeCategory.BUILDING_BLOCKS, ModBlocks.JADE_BLOCK);
+        offerReversibleCompactingRecipes(exporter, RecipeCategory.BUILDING_BLOCKS, SolarisItems.FLAWLESS_JADE, RecipeCategory.BUILDING_BLOCKS, SolarisBlocks.JADE_BLOCK);
 
         ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, SolarisItems.JADE_HELMET)
                 .pattern("JJJ")
@@ -222,7 +222,7 @@ public class SolarisRecipeProvider extends FabricRecipeProvider {
         offerBlasting(exporter, REFINED_TOPAZ_BLASTING, RecipeCategory.MISC, SolarisItems.REFINED_TOPAZ, 0.25f, 200, "topaz_refining");
         offerStonecuttingRecipe(exporter, RecipeCategory.MISC, SolarisItems.FLAWLESS_TOPAZ, SolarisItems.REFINED_TOPAZ);
         offerStonecuttingRecipe(exporter, RecipeCategory.MISC, SolarisItems.TOPAZ_TOKEN, SolarisItems.FLAWLESS_TOPAZ, 4);
-        offerReversibleCompactingRecipes(exporter, RecipeCategory.BUILDING_BLOCKS, SolarisItems.FLAWLESS_TOPAZ, RecipeCategory.BUILDING_BLOCKS, ModBlocks.TOPAZ_BLOCK);
+        offerReversibleCompactingRecipes(exporter, RecipeCategory.BUILDING_BLOCKS, SolarisItems.FLAWLESS_TOPAZ, RecipeCategory.BUILDING_BLOCKS, SolarisBlocks.TOPAZ_BLOCK);
 
         ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, SolarisItems.TOPAZ_DAGGER)
                 .pattern("-")
@@ -280,7 +280,7 @@ public class SolarisRecipeProvider extends FabricRecipeProvider {
         offerBlasting(exporter, REFINED_OPAL_BLASTING, RecipeCategory.MISC, SolarisItems.REFINED_OPAL, 0.25f, 200, "opal_refining");
         offerStonecuttingRecipe(exporter, RecipeCategory.MISC, SolarisItems.FLAWLESS_OPAL, SolarisItems.REFINED_OPAL);
         offerStonecuttingRecipe(exporter, RecipeCategory.MISC, SolarisItems.OPAL_TOKEN, SolarisItems.FLAWLESS_OPAL, 4);
-        offerReversibleCompactingRecipes(exporter, RecipeCategory.BUILDING_BLOCKS, SolarisItems.FLAWLESS_OPAL, RecipeCategory.BUILDING_BLOCKS, ModBlocks.OPAL_BLOCK);
+        offerReversibleCompactingRecipes(exporter, RecipeCategory.BUILDING_BLOCKS, SolarisItems.FLAWLESS_OPAL, RecipeCategory.BUILDING_BLOCKS, SolarisBlocks.OPAL_BLOCK);
 
         ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, SolarisItems.OPAL_DAGGER)
                 .pattern("-")
@@ -339,7 +339,7 @@ public class SolarisRecipeProvider extends FabricRecipeProvider {
         offerBlasting(exporter, REFINED_RUBY_BLASTING, RecipeCategory.MISC, SolarisItems.REFINED_RUBY, 0.25f, 200, "ruby_refining");
         offerStonecuttingRecipe(exporter, RecipeCategory.MISC, SolarisItems.FLAWLESS_RUBY, SolarisItems.REFINED_RUBY);
         offerStonecuttingRecipe(exporter, RecipeCategory.MISC, SolarisItems.RUBY_TOKEN, SolarisItems.FLAWLESS_RUBY, 4);
-        offerReversibleCompactingRecipes(exporter, RecipeCategory.BUILDING_BLOCKS, SolarisItems.FLAWLESS_RUBY, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RUBY_BLOCK);
+        offerReversibleCompactingRecipes(exporter, RecipeCategory.BUILDING_BLOCKS, SolarisItems.FLAWLESS_RUBY, RecipeCategory.BUILDING_BLOCKS, SolarisBlocks.RUBY_BLOCK);
 
         ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, SolarisItems.RUBY_HELMET)
                 .pattern("RRR")
@@ -438,7 +438,7 @@ public class SolarisRecipeProvider extends FabricRecipeProvider {
         offerBlasting(exporter, REFINED_SAPPHIRE_BLASTING, RecipeCategory.MISC, SolarisItems.REFINED_SAPPHIRE, 0.25f, 200, "sapphire_refining");
         offerStonecuttingRecipe(exporter, RecipeCategory.MISC, SolarisItems.FLAWLESS_SAPPHIRE, SolarisItems.REFINED_SAPPHIRE);
         offerStonecuttingRecipe(exporter, RecipeCategory.MISC, SolarisItems.SAPPHIRE_TOKEN, SolarisItems.FLAWLESS_SAPPHIRE, 4);
-        offerReversibleCompactingRecipes(exporter, RecipeCategory.BUILDING_BLOCKS, SolarisItems.FLAWLESS_SAPPHIRE, RecipeCategory.BUILDING_BLOCKS, ModBlocks.SAPPHIRE_BLOCK);
+        offerReversibleCompactingRecipes(exporter, RecipeCategory.BUILDING_BLOCKS, SolarisItems.FLAWLESS_SAPPHIRE, RecipeCategory.BUILDING_BLOCKS, SolarisBlocks.SAPPHIRE_BLOCK);
 
         ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, SolarisItems.SAPPHIRE_DAGGER)
                 .pattern("-")
@@ -497,7 +497,7 @@ public class SolarisRecipeProvider extends FabricRecipeProvider {
             offerBlasting(exporter, REFINED_ONYX_BLASTING, RecipeCategory.MISC, SolarisItems.REFINED_ONYX, 0.25f, 200, "onyx_refining");
         offerStonecuttingRecipe(exporter, RecipeCategory.MISC, SolarisItems.FLAWLESS_ONYX, SolarisItems.REFINED_ONYX);
         offerStonecuttingRecipe(exporter, RecipeCategory.MISC, SolarisItems.ONYX_TOKEN, SolarisItems.FLAWLESS_ONYX, 4);
-        offerReversibleCompactingRecipes(exporter, RecipeCategory.BUILDING_BLOCKS, SolarisItems.FLAWLESS_ONYX, RecipeCategory.BUILDING_BLOCKS, ModBlocks.ONYX_BLOCK);
+        offerReversibleCompactingRecipes(exporter, RecipeCategory.BUILDING_BLOCKS, SolarisItems.FLAWLESS_ONYX, RecipeCategory.BUILDING_BLOCKS, SolarisBlocks.ONYX_BLOCK);
 
         ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, SolarisItems.ONYX_HOOD)
                 .pattern("OOO")
@@ -587,7 +587,7 @@ public class SolarisRecipeProvider extends FabricRecipeProvider {
         offerSmelting(exporter, STEEL_SMELTING, RecipeCategory.MISC, SolarisItems.STEEL, 0.25f, 200, "steel");
         List<ItemConvertible> STEEL_BLASTING = List.of(Items.IRON_INGOT);
         offerBlasting(exporter, STEEL_BLASTING, RecipeCategory.MISC, SolarisItems.STEEL, 0.25f, 100, "steel");
-        offerReversibleCompactingRecipes(exporter, RecipeCategory.BUILDING_BLOCKS, SolarisItems.STEEL, RecipeCategory.BUILDING_BLOCKS, ModBlocks.STEEL_BLOCK);
+        offerReversibleCompactingRecipes(exporter, RecipeCategory.BUILDING_BLOCKS, SolarisItems.STEEL, RecipeCategory.BUILDING_BLOCKS, SolarisBlocks.STEEL_BLOCK);
 
         ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, SolarisItems.STEEL_SWORD)
                 .pattern("S")

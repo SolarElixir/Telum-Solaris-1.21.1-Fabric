@@ -12,7 +12,7 @@ import net.minecraft.world.gen.feature.Feature;
 import net.minecraft.world.gen.feature.FeatureConfig;
 import net.minecraft.world.gen.feature.OreFeatureConfig;
 import net.solarelixir.solaris.TelumSolaris;
-import net.solarelixir.solaris.block.ModBlocks;
+import net.solarelixir.solaris.block.SolarisBlocks;
 
 import java.util.List;
 
@@ -29,17 +29,17 @@ public class SolarisConfiguredFeatures {
         RuleTest deepslateReplaceables = new TagMatchRuleTest(BlockTags.DEEPSLATE_ORE_REPLACEABLES);
 
         List<OreFeatureConfig.Target> rubyOre =
-                List.of(OreFeatureConfig.createTarget(netherReplaceables, ModBlocks.NETHER_RUBY_ORE.getDefaultState()));
+                List.of(OreFeatureConfig.createTarget(netherReplaceables, SolarisBlocks.NETHER_RUBY_ORE.getDefaultState()));
         List<OreFeatureConfig.Target> jadeOre =
-                List.of(OreFeatureConfig.createTarget(deepslateReplaceables, ModBlocks.DEEPSLATE_JADE_ORE.getDefaultState()));
+                List.of(OreFeatureConfig.createTarget(deepslateReplaceables, SolarisBlocks.DEEPSLATE_JADE_ORE.getDefaultState()));
         List<OreFeatureConfig.Target> topazOre =
-                List.of(OreFeatureConfig.createTarget(deepslateReplaceables, ModBlocks.DEEPSLATE_TOPAZ_ORE.getDefaultState()));
+                List.of(OreFeatureConfig.createTarget(deepslateReplaceables, SolarisBlocks.DEEPSLATE_TOPAZ_ORE.getDefaultState()));
         List<OreFeatureConfig.Target> onyxOre =
-                List.of(OreFeatureConfig.createTarget(deepslateReplaceables, ModBlocks.DEEPSLATE_ONYX_ORE.getDefaultState()));
+                List.of(OreFeatureConfig.createTarget(deepslateReplaceables, SolarisBlocks.DEEPSLATE_ONYX_ORE.getDefaultState()));
         List<OreFeatureConfig.Target> sapphireOre =
-                List.of(OreFeatureConfig.createTarget(deepslateReplaceables, ModBlocks.DEEPSLATE_SAPPHIRE_ORE.getDefaultState()));
+                List.of(OreFeatureConfig.createTarget(deepslateReplaceables, SolarisBlocks.DEEPSLATE_SAPPHIRE_ORE.getDefaultState()));
         List<OreFeatureConfig.Target> opalOre =
-                List.of(OreFeatureConfig.createTarget(deepslateReplaceables, ModBlocks.DEEPSLATE_OPAL_ORE.getDefaultState()));
+                List.of(OreFeatureConfig.createTarget(deepslateReplaceables, SolarisBlocks.DEEPSLATE_OPAL_ORE.getDefaultState()));
 
 
         register(context, RUBY_ORE_KEY, Feature.ORE, new OreFeatureConfig(rubyOre, 3));

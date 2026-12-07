@@ -6,12 +6,12 @@ import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRe
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.effect.StatusEffect;
 import net.minecraft.entity.effect.StatusEffectInstance;
-import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.item.Item;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.util.ActionResult;
-import net.solarelixir.solaris.block.ModBlocks;
+import net.solarelixir.solaris.block.SolarisBlocks;
 import net.solarelixir.solaris.component.SolarisDataComponentTypes;
+import net.solarelixir.solaris.datagen.SolarisEntityLootTableProvider;
 import net.solarelixir.solaris.effects.SolarisStatusEffects;
 import net.solarelixir.solaris.entity.SolarisEntities;
 import net.solarelixir.solaris.entity.custom.MonstrositreeEntity;
@@ -19,8 +19,7 @@ import net.solarelixir.solaris.entity.custom.MushlingEntity;
 import net.solarelixir.solaris.entity.custom.TreelingEntity;
 import net.solarelixir.solaris.item.SolarisItemGroups;
 import net.solarelixir.solaris.item.SolarisItems;
-import net.solarelixir.solaris.item.custom.ScarlettHaze;
-import net.solarelixir.solaris.world.gen.ModWorldGeneration;
+import net.solarelixir.solaris.world.gen.SolarisWorldGeneration;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -32,13 +31,17 @@ public class TelumSolaris implements ModInitializer {
     @Override
     public void onInitialize() {
         SolarisItems.registerModItems();
-        ModBlocks.registerModBlocks();
+        SolarisBlocks.registerModBlocks();
         SolarisItemGroups.registerItemGroups();
-        SolarisDataComponentTypes.registerDataComponentTypes();
-        SolarisStatusEffects.registerEffects();
-        SolarisEntities.registerModEntities();
 
-        ModWorldGeneration.generateModWorldGen();
+        SolarisDataComponentTypes.registerDataComponentTypes();
+
+        SolarisStatusEffects.registerEffects();
+
+        SolarisEntities.registerModEntities();
+        SolarisEntityLootTableProvider.modifyLootTables();
+
+        SolarisWorldGeneration.generateModWorldGen();
 
         AttackEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
 

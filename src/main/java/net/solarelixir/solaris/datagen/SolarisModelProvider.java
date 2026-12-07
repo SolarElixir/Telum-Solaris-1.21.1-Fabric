@@ -8,7 +8,7 @@ import net.minecraft.data.client.Model;
 import net.minecraft.data.client.Models;
 import net.minecraft.item.ArmorItem;
 import net.minecraft.util.Identifier;
-import net.solarelixir.solaris.block.ModBlocks;
+import net.solarelixir.solaris.block.SolarisBlocks;
 import net.solarelixir.solaris.item.SolarisItems;
 
 import java.util.Optional;
@@ -26,35 +26,35 @@ public class SolarisModelProvider extends FabricModelProvider {
         System.out.println("Generating Block State Models");
 
         //Jade
-        blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.DEEPSLATE_JADE_ORE);
-        blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.JADE_ORE);
-        blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.JADE_BLOCK);
+        blockStateModelGenerator.registerSimpleCubeAll(SolarisBlocks.DEEPSLATE_JADE_ORE);
+        blockStateModelGenerator.registerSimpleCubeAll(SolarisBlocks.JADE_ORE);
+        blockStateModelGenerator.registerSimpleCubeAll(SolarisBlocks.JADE_BLOCK);
 
         //Ruby
-        blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.NETHER_RUBY_ORE);
-        blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.RUBY_BLOCK);
+        blockStateModelGenerator.registerSimpleCubeAll(SolarisBlocks.NETHER_RUBY_ORE);
+        blockStateModelGenerator.registerSimpleCubeAll(SolarisBlocks.RUBY_BLOCK);
 
         //Sapphire
-        blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.SAPPHIRE_ORE);
-        blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.DEEPSLATE_SAPPHIRE_ORE);
-        blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.SAPPHIRE_BLOCK);
+        blockStateModelGenerator.registerSimpleCubeAll(SolarisBlocks.SAPPHIRE_ORE);
+        blockStateModelGenerator.registerSimpleCubeAll(SolarisBlocks.DEEPSLATE_SAPPHIRE_ORE);
+        blockStateModelGenerator.registerSimpleCubeAll(SolarisBlocks.SAPPHIRE_BLOCK);
 
         //Topaz
-        blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.TOPAZ_ORE);
-        blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.DEEPSLATE_TOPAZ_ORE);
-        blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.TOPAZ_BLOCK);
+        blockStateModelGenerator.registerSimpleCubeAll(SolarisBlocks.TOPAZ_ORE);
+        blockStateModelGenerator.registerSimpleCubeAll(SolarisBlocks.DEEPSLATE_TOPAZ_ORE);
+        blockStateModelGenerator.registerSimpleCubeAll(SolarisBlocks.TOPAZ_BLOCK);
 
         //Onyx
-        blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.ONYX_ORE);
-        blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.DEEPSLATE_ONYX_ORE);
-        blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.ONYX_BLOCK);
+        blockStateModelGenerator.registerSimpleCubeAll(SolarisBlocks.ONYX_ORE);
+        blockStateModelGenerator.registerSimpleCubeAll(SolarisBlocks.DEEPSLATE_ONYX_ORE);
+        blockStateModelGenerator.registerSimpleCubeAll(SolarisBlocks.ONYX_BLOCK);
 
         //Opal
-        blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.OPAL_ORE);
-        blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.DEEPSLATE_OPAL_ORE);
-        blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.OPAL_BLOCK);
+        blockStateModelGenerator.registerSimpleCubeAll(SolarisBlocks.OPAL_ORE);
+        blockStateModelGenerator.registerSimpleCubeAll(SolarisBlocks.DEEPSLATE_OPAL_ORE);
+        blockStateModelGenerator.registerSimpleCubeAll(SolarisBlocks.OPAL_BLOCK);
 
-        blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.STEEL_BLOCK);
+        blockStateModelGenerator.registerSimpleCubeAll(SolarisBlocks.STEEL_BLOCK);
 
     }
 

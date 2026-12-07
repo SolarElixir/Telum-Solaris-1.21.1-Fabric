@@ -8,7 +8,7 @@ import net.minecraft.registry.Registry;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import net.solarelixir.solaris.TelumSolaris;
-import net.solarelixir.solaris.block.ModBlocks;
+import net.solarelixir.solaris.block.SolarisBlocks;
 
 public class SolarisItemGroups {
 public static final ItemGroup TELUM_SOLARIS = Registry.register(Registries.ITEM_GROUP,
@@ -23,12 +23,12 @@ public static final ItemGroup TELUM_SOLARIS = Registry.register(Registries.ITEM_
                     entries.add(SolarisItems.WOODLAND_DAGGER);
                     entries.add(SolarisItems.WOODLAND_LONGSWORD);
 
-                    //entries.add(ModBlocks.GEMSTONE_INFUSER);
+                    //entries.add(SolarisBlocks.GEMSTONE_INFUSER);
 
                     //Jade items and blocks
-                    entries.add(ModBlocks.JADE_ORE);
-                    entries.add(ModBlocks.DEEPSLATE_JADE_ORE);
-                    entries.add(ModBlocks.JADE_BLOCK);
+                    entries.add(SolarisBlocks.JADE_ORE);
+                    entries.add(SolarisBlocks.DEEPSLATE_JADE_ORE);
+                    entries.add(SolarisBlocks.JADE_BLOCK);
                     entries.add(SolarisItems.IMPURE_JADE_CHUNK);
                     entries.add(SolarisItems.REFINED_JADE);
                     entries.add(SolarisItems.FLAWLESS_JADE);
@@ -54,8 +54,8 @@ public static final ItemGroup TELUM_SOLARIS = Registry.register(Registries.ITEM_
                     entries.add(SolarisItems.ENERGIZED_JADE_SWORD);
 
                     //Ruby items/blocks
-                    entries.add(ModBlocks.NETHER_RUBY_ORE);
-                    entries.add(ModBlocks.RUBY_BLOCK);
+                    entries.add(SolarisBlocks.NETHER_RUBY_ORE);
+                    entries.add(SolarisBlocks.RUBY_BLOCK);
                     entries.add(SolarisItems.IMPURE_RUBY_CHUNK);
                     entries.add(SolarisItems.REFINED_RUBY);
                     entries.add(SolarisItems.FLAWLESS_RUBY);
@@ -74,9 +74,9 @@ public static final ItemGroup TELUM_SOLARIS = Registry.register(Registries.ITEM_
 
 
                     //Sapphire items/blocks
-                    entries.add(ModBlocks.SAPPHIRE_ORE);
-                    entries.add(ModBlocks.DEEPSLATE_SAPPHIRE_ORE);
-                    entries.add(ModBlocks.SAPPHIRE_BLOCK);
+                    entries.add(SolarisBlocks.SAPPHIRE_ORE);
+                    entries.add(SolarisBlocks.DEEPSLATE_SAPPHIRE_ORE);
+                    entries.add(SolarisBlocks.SAPPHIRE_BLOCK);
                     entries.add(SolarisItems.IMPURE_SAPPHIRE_CHUNK);
                     entries.add(SolarisItems.REFINED_SAPPHIRE);
                     entries.add(SolarisItems.FLAWLESS_SAPPHIRE);
@@ -90,9 +90,9 @@ public static final ItemGroup TELUM_SOLARIS = Registry.register(Registries.ITEM_
                     entries.add(SolarisItems.SAPPHIRE_SHIELD);
 
                     //Topaz items/blocks
-                    entries.add(ModBlocks.TOPAZ_ORE);
-                    entries.add(ModBlocks.DEEPSLATE_TOPAZ_ORE);
-                    entries.add(ModBlocks.TOPAZ_BLOCK);
+                    entries.add(SolarisBlocks.TOPAZ_ORE);
+                    entries.add(SolarisBlocks.DEEPSLATE_TOPAZ_ORE);
+                    entries.add(SolarisBlocks.TOPAZ_BLOCK);
                     entries.add(SolarisItems.IMPURE_TOPAZ_CHUNK);
                     entries.add(SolarisItems.REFINED_TOPAZ);
                     entries.add(SolarisItems.FLAWLESS_TOPAZ);
@@ -105,9 +105,9 @@ public static final ItemGroup TELUM_SOLARIS = Registry.register(Registries.ITEM_
                     entries.add(SolarisItems.TOPAZ_SCYTHE);
 
                     //Onyx items/blocks
-                    entries.add(ModBlocks.ONYX_ORE);
-                    entries.add(ModBlocks.DEEPSLATE_ONYX_ORE);
-                    entries.add(ModBlocks.ONYX_BLOCK);
+                    entries.add(SolarisBlocks.ONYX_ORE);
+                    entries.add(SolarisBlocks.DEEPSLATE_ONYX_ORE);
+                    entries.add(SolarisBlocks.ONYX_BLOCK);
                     entries.add(SolarisItems.IMPURE_ONYX_CHUNK);
                     entries.add(SolarisItems.REFINED_ONYX);
                     entries.add(SolarisItems.FLAWLESS_ONYX);
@@ -124,9 +124,9 @@ public static final ItemGroup TELUM_SOLARIS = Registry.register(Registries.ITEM_
                     entries.add(SolarisItems.ONYX_SCYTHE);
 
                     //Opal
-                    entries.add(ModBlocks.OPAL_ORE);
-                    entries.add(ModBlocks.DEEPSLATE_OPAL_ORE);
-                    entries.add(ModBlocks.OPAL_BLOCK);
+                    entries.add(SolarisBlocks.OPAL_ORE);
+                    entries.add(SolarisBlocks.DEEPSLATE_OPAL_ORE);
+                    entries.add(SolarisBlocks.OPAL_BLOCK);
                     entries.add(SolarisItems.IMPURE_OPAL_CHUNK);
                     entries.add(SolarisItems.REFINED_OPAL);
                     entries.add(SolarisItems.FLAWLESS_OPAL);
@@ -155,7 +155,7 @@ public static final ItemGroup TELUM_SOLARIS = Registry.register(Registries.ITEM_
                     entries.add(SolarisItems.STEEL_LEGGINGS);
                     entries.add(SolarisItems.STEEL_BOOTS);
                     entries.add(SolarisItems.STEEL);
-                    entries.add(ModBlocks.STEEL_BLOCK);
+                    entries.add(SolarisBlocks.STEEL_BLOCK);
 
                     entries.add(SolarisItems.STEEL_DAGGER);
                     entries.add(SolarisItems.STEEL_SWORD);
