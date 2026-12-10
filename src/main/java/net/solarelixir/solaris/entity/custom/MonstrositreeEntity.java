@@ -206,7 +206,11 @@ public class MonstrositreeEntity extends HostileEntity {
 
     @Override
     protected void dropLoot(DamageSource damageSource, boolean causedByPlayer) {
-        for (int i = 0; i < this.attackingPlayerUUID.size(); i++) {
+        if (this.attackingPlayerUUID.size() > 1) {
+            for (int i = 0; i < this.attackingPlayerUUID.size(); i++) {
+                super.dropLoot(damageSource, causedByPlayer);
+            }
+        } else {
             super.dropLoot(damageSource, causedByPlayer);
         }
     }
