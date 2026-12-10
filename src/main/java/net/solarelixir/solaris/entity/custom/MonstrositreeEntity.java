@@ -43,8 +43,8 @@ public class MonstrositreeEntity extends HostileEntity {
     private static final TrackedData<Integer> amountOfAttackingPlayers = DataTracker.registerData(MonstrositreeEntity.class, TrackedDataHandlerRegistry.INTEGER);
     public float attackDamage = 5.0f + (2.5f * attackingPlayers);
 
-    private String PLAYER_UUID_KEY = "PlayerUUID";
-    private String LIST_OF_ATTACKERS_KEY = "ListOfAttackers";
+    private final String PLAYER_UUID_KEY = "PlayerUUID";
+    private final String LIST_OF_ATTACKERS_KEY = "ListOfAttackers";
 
     public MonstrositreeEntity(EntityType<? extends HostileEntity> entityType, World world) {
         super(entityType, world);
@@ -87,9 +87,6 @@ public class MonstrositreeEntity extends HostileEntity {
         }
     }
 
-    /**
-     *Heals the entity when called
-     */
     private void healWhenNewPlayer() {
         if (this.attackingPlayers != 1) {
             this.setHealth(this.getHealth() + this.getMaxHealth());
@@ -211,7 +208,6 @@ public class MonstrositreeEntity extends HostileEntity {
     protected void dropLoot(DamageSource damageSource, boolean causedByPlayer) {
         for (int i = 0; i < this.attackingPlayerUUID.size(); i++) {
             super.dropLoot(damageSource, causedByPlayer);
-            System.out.println("dropped items for" + (i + 1) + " players");
         }
     }
 
