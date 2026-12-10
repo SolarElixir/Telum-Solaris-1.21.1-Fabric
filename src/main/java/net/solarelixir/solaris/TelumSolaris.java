@@ -11,7 +11,6 @@ import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.util.ActionResult;
 import net.solarelixir.solaris.block.SolarisBlocks;
 import net.solarelixir.solaris.component.SolarisDataComponentTypes;
-import net.solarelixir.solaris.datagen.SolarisEntityLootTableProvider;
 import net.solarelixir.solaris.effects.SolarisStatusEffects;
 import net.solarelixir.solaris.entity.SolarisEntities;
 import net.solarelixir.solaris.entity.custom.MonstrositreeEntity;
