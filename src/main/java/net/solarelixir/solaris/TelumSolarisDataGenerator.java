@@ -19,7 +19,7 @@ public class TelumSolarisDataGenerator implements DataGeneratorEntrypoint {
         pack.addProvider(SolarisModelProvider::new);
         pack.addProvider(SolarisRecipeProvider::new);
         pack.addProvider(SolarisRegistryDataGenerator::new);
-        pack.addProvider(SolarisEntityLootTableProvider::new);
+        pack.addProvider(SolarisLootTableProvider::new);
     }
 
     @Override

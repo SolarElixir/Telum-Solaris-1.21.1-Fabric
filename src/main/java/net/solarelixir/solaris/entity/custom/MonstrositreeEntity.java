@@ -6,6 +6,7 @@ import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.boss.BossBar;
 import net.minecraft.entity.boss.ServerBossBar;
+import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.data.DataTracker;
 import net.minecraft.entity.mob.HostileEntity;
 import net.minecraft.entity.mob.MobEntity;
@@ -15,7 +16,7 @@ import net.minecraft.registry.RegistryKey;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.text.Text;
 import net.minecraft.world.World;
-import net.solarelixir.solaris.datagen.SolarisEntityLootTableProvider;
+import net.solarelixir.solaris.datagen.SolarisLootTableProvider;
 import net.solarelixir.solaris.entity.ai.goal.MonstrositreeAttackGoal;
 
 import java.util.List;
@@ -32,20 +33,16 @@ public class MonstrositreeEntity extends HostileEntity {
     public int idleAnimationTimeout = 20;
     public int attackCooldown = 20;
     private int hitFrame;
-    private List<PlayerEntity> attackedBy;
-    private static int attackingPlayers;
+    private List<LivingEntity> attackedBy = List.of();
+    private int attackingPlayers;
 
     /**
      * Increases attack damage based on how many players are attacking it.
      */
-    public static float attackDamage = 5.0f+ (2.5f * attackingPlayers);
+    public float attackDamage = 5.0f + (2.5f * attackingPlayers);
 
     public MonstrositreeEntity(EntityType<? extends HostileEntity> entityType, World world) {
         super(entityType, world);
-    }
-
-    private ServerBossBar bossBar(ServerBossBar serverBossBar) {
-        return serverBossBar;
     }
 
     private final ServerBossBar bossBar = new ServerBossBar(Text.translatable("entity.solaris.monstrositree"),
@@ -66,11 +63,10 @@ public class MonstrositreeEntity extends HostileEntity {
 
     public static DefaultAttributeContainer.Builder createAttributes() {
         return MobEntity.createMobAttributes()
-                ///Based on attacking players, adds max health
-                .add(EntityAttributes.GENERIC_MAX_HEALTH, 200*(1 + attackingPlayers))
+                .add(EntityAttributes.GENERIC_MAX_HEALTH, 200)
                 .add(EntityAttributes.GENERIC_MOVEMENT_SPEED, 0.15)
                 .add(EntityAttributes.GENERIC_KNOCKBACK_RESISTANCE, 1.0f)
-                .add(EntityAttributes.GENERIC_ATTACK_DAMAGE, 0)
+                //.add(EntityAttributes.GENERIC_ATTACK_DAMAGE, 0)
                 .add(EntityAttributes.GENERIC_ATTACK_KNOCKBACK, 0.5)
                 .add(EntityAttributes.GENERIC_FOLLOW_RANGE, 32)
                 .add(EntityAttributes.GENERIC_STEP_HEIGHT, 1.5)
@@ -90,7 +86,7 @@ public class MonstrositreeEntity extends HostileEntity {
      *Heals the entity when called
      */
     private void healWhenNewPlayer() {
-        this.setHealth(this.getHealth()*(1 + attackingPlayers));
+        this.setHealth(this.getHealth() + this.getMaxHealth());
     }
 
     private void setupAttackAnimations() { //Works
@@ -114,11 +110,10 @@ public class MonstrositreeEntity extends HostileEntity {
         }
     }
 
-    //Written with the help of Vairosh
+    //Written with the help of Vairosh!
     private void performAttackHitbox() {
         List<Entity> nearbyEntities = this.getWorld().getEntitiesByClass(Entity.class, this.getBoundingBox().expand(3.0D),
                 entity -> entity != this && entity.isAlive());
-
 
         for (Entity target : nearbyEntities) {
             if (target instanceof PlayerEntity) {
@@ -174,6 +169,7 @@ public class MonstrositreeEntity extends HostileEntity {
     protected void mobTick() {
         super.mobTick();
         this.bossBar.setPercent(this.getHealth() / this.getMaxHealth());
+        this.attackerDetails();
     }
 
     @Override
@@ -186,22 +182,40 @@ public class MonstrositreeEntity extends HostileEntity {
         return 500;
     }
 
-    /**
-     * Gets the players attacking this entity.
-     */
     private void attackerDetails() {
-        if (this.getAttacker() instanceof PlayerEntity && !attackedBy.contains(this.getAttacker())) {
-            attackedBy.add((PlayerEntity) this.getAttacker());
+        LivingEntity attacker = this.getAttacker();
+        System.out.println("Got attacker: " + attacker);
+
+        if (attacker instanceof PlayerEntity && (attackedBy.isEmpty() || !attackedBy.contains(attacker))) {
+            System.out.println("Passed if statement");
+
+            attackedBy.add(attacker);
+            attackedBy.addLast(attacker);
+            System.out.println("Added attacker");
+
             healWhenNewPlayer();
-        }
-        for (PlayerEntity i : attackedBy) {
-            ++attackingPlayers;
+            System.out.println("Healed the entity");
+
+            this.attackingPlayers++;
+            System.out.println("Incremented attackingPlayers");
+
+            for (int i = 0; i < attackedBy.size(); i++) {
+                System.out.println(attackedBy.get(i));
+            }
+
         }
     }
 
     @Override
     protected RegistryKey<LootTable> getLootTableId() {
-        return SolarisEntityLootTableProvider.MONSTROSITREE_LOOT_TABLE;
+        return SolarisLootTableProvider.MONSTROSITREE_LOOT_TABLE;
+    }
+
+    @Override
+    protected void dropLoot(DamageSource damageSource, boolean causedByPlayer) {
+        for (int i = 0; i < attackedBy.size(); i++) {
+            super.dropLoot(damageSource, causedByPlayer);
+        }
     }
 }
 
