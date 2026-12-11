@@ -12,7 +12,8 @@ import net.solarelixir.solaris.entity.SolarisEntities;
 public class SolarisEntitySpawns {
     public static void addSpawns() {
         BiomeModifications.addSpawn(BiomeSelectors.includeByKey(BiomeKeys.FOREST, BiomeKeys.FLOWER_FOREST),
-                SpawnGroup.CREATURE, SolarisEntities.TREELING, 15, 1, 1);
+                SpawnGroup.CREATURE, SolarisEntities.TREELING, 20, 1, 3);
+
         SpawnRestriction.register(SolarisEntities.TREELING, SpawnLocationTypes.ON_GROUND,
                 Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, AnimalEntity::isValidNaturalSpawn);
 
@@ -23,10 +24,17 @@ public class SolarisEntitySpawns {
 
         BiomeModifications.addSpawn(BiomeSelectors.includeByKey(
                 BiomeKeys.FOREST,
-                BiomeKeys.FLOWER_FOREST,
-                BiomeKeys.MUSHROOM_FIELDS,
+                BiomeKeys.FLOWER_FOREST),
+                SpawnGroup.CREATURE, SolarisEntities.MUSHLING, 20, 1, 1);
+
+        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(
                 BiomeKeys.DARK_FOREST),
-                SpawnGroup.CREATURE, SolarisEntities.MUSHLING, 15, 1, 1);
+                SpawnGroup.CREATURE, SolarisEntities.MUSHLING, 25, 1, 2);
+
+        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(
+                BiomeKeys.MUSHROOM_FIELDS),
+                SpawnGroup.CREATURE, SolarisEntities.MUSHLING, 30, 3, 4);
+
         SpawnRestriction.register(SolarisEntities.MUSHLING, SpawnLocationTypes.ON_GROUND,
                 Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, AnimalEntity::isValidNaturalSpawn);
     }
