@@ -11,10 +11,13 @@ public class SolarisClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         SolarisModelPredicates.registerModelPredicates();
+
         EntityModelLayerRegistry.registerModelLayer(TreelingModel.TREELING, TreelingModel::getTexturedModelData);
         EntityRendererRegistry.register(SolarisEntities.TREELING, TreelingRenderer::new);
+
         EntityModelLayerRegistry.registerModelLayer(MushlingModel.MUSHLING, MushlingModel::getTexturedModelData);
         EntityRendererRegistry.register(SolarisEntities.MUSHLING, MushlingRenderer::new);
+
         EntityModelLayerRegistry.registerModelLayer(MonstrositreeModel.MONSTROSITREE, MonstrositreeModel::getTexturedModelData);
         EntityRendererRegistry.register(SolarisEntities.MONSTROSITREE, MonstrositreeRenderer::new);
     }

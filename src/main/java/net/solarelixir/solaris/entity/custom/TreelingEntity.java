@@ -33,9 +33,7 @@ public class TreelingEntity extends AnimalEntity {
         super(entityType, world);
     }
 
-    private static final TrackedData<Integer> DATA_ID_TYPE_VARIANT =
-            DataTracker.registerData(TreelingEntity.class, TrackedDataHandlerRegistry.INTEGER);
-
+    private static final TrackedData<Integer> DATA_ID_TYPE_VARIANT = DataTracker.registerData(TreelingEntity.class, TrackedDataHandlerRegistry.INTEGER);
 
     @Override
     public boolean isBreedingItem(ItemStack stack) {
@@ -86,12 +84,12 @@ public class TreelingEntity extends AnimalEntity {
         builder.add(DATA_ID_TYPE_VARIANT, 0);
     }
 
-    public TreelingVariant getVariant() {
-        return TreelingVariant.byId(this.getTypeVariant() & 255);
-    }
-
     private int getTypeVariant() {
         return this.dataTracker.get(DATA_ID_TYPE_VARIANT);
+    }
+
+    public TreelingVariant getVariant() {
+        return TreelingVariant.byId(this.getTypeVariant() & 255);
     }
 
     private void setVariant(TreelingVariant variant) {
@@ -113,7 +111,8 @@ public class TreelingEntity extends AnimalEntity {
     @Override
     public ActionResult interactMob(PlayerEntity player, Hand hand) {
         ItemStack itemStack = player.getMainHandStack();
-        if (itemStack.isIn(ItemTags.AXES) & !this.getWorld().isClient) {
+
+        if (itemStack.isIn(ItemTags.AXES) && !this.getWorld().isClient) {
             if (getTypeVariant() == 0) {
                 setVariant(TreelingVariant.byId(1));
                 if (!player.isCreative()) {
@@ -121,28 +120,32 @@ public class TreelingEntity extends AnimalEntity {
                 }
                 this.playSound(SoundEvents.ITEM_AXE_STRIP, 1.0f, 1.0f);
                 this.dropItem(SolarisItems.WOODLAND_BARK);
+                return ActionResult.SUCCESS;
             }
-            return ActionResult.PASS;
         }
-        if (itemStack.isOf(Items.BONE_MEAL) || itemStack.isOf(SolarisItems.WOODLAND_BARK) & !this.getWorld().isClient) {
+
+        if ((itemStack.isOf(Items.BONE_MEAL) || itemStack.isOf(SolarisItems.WOODLAND_BARK)) && !this.getWorld().isClient) {
             if (getTypeVariant() == 1) {
                 setVariant(TreelingVariant.byId(0));
                 if (!player.isCreative()) {
                     itemStack.decrement(1);
                 }
                 this.playSound(SoundEvents.ITEM_BONE_MEAL_USE);
+                return ActionResult.SUCCESS;
             }
-            return ActionResult.PASS;
         }
-        player.swingHand(hand);
         return super.interactMob(player, hand);
+    }
+
+    @Override
+    public boolean isBaby() {
+        return false;
     }
 
     @Override
     public EntityData initialize(ServerWorldAccess world, LocalDifficulty difficulty, SpawnReason spawnReason,
                                  @Nullable EntityData entityData) {
-        EntityData data = super.initialize(world, difficulty, spawnReason, entityData);
-        this.setVariant(TreelingVariant.byId(0));
-        return data;
+        setVariant(TreelingVariant.byId(0));
+        return super.initialize(world, difficulty, spawnReason, entityData);
     }
 }

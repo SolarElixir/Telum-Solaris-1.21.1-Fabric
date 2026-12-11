@@ -15,7 +15,7 @@ import java.util.Map;
 
 public class TreelingRenderer extends MobEntityRenderer<TreelingEntity, TreelingModel<TreelingEntity>> {
 
-    private static final Map<TreelingVariant, Identifier> LOCATION_BY_VARIANT =
+    private static final Map<TreelingVariant, Identifier> TREELING_VARIANT =
             Util.make(Maps.newEnumMap(TreelingVariant.class), map -> {
                 map.put(TreelingVariant.DEFAULT,
                         Identifier.of(TelumSolaris.MOD_ID, "textures/entity/treeling/treeling.png"));
@@ -29,11 +29,8 @@ public class TreelingRenderer extends MobEntityRenderer<TreelingEntity, Treeling
 
     @Override
     public Identifier getTexture(TreelingEntity entity) {
-        TreelingVariant variant = entity.getVariant();
-        return LOCATION_BY_VARIANT.getOrDefault(variant,
-                LOCATION_BY_VARIANT.get(TreelingVariant.DEFAULT));
+        return TREELING_VARIANT.get(entity.getVariant());
     }
-
 
     @Override
     public void render(TreelingEntity livingEntity, float f, float g, MatrixStack matrixStack,

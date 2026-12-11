@@ -39,6 +39,9 @@ public class TelumSolaris implements ModInitializer {
 
         SolarisEntities.registerModEntities();
 
+        FabricDefaultAttributeRegistry.register(SolarisEntities.TREELING, TreelingEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(SolarisEntities.MUSHLING, MushlingEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(SolarisEntities.MONSTROSITREE, MonstrositreeEntity.createAttributes());
         SolarisWorldGeneration.generateModWorldGen();
 
         AttackEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
@@ -51,9 +54,7 @@ public class TelumSolaris implements ModInitializer {
                     return ActionResult.PASS;}
             } return ActionResult.PASS;});//<-- To annoy Joe
 
-        FabricDefaultAttributeRegistry.register(SolarisEntities.TREELING, TreelingEntity.createAttributes());
-        FabricDefaultAttributeRegistry.register(SolarisEntities.MUSHLING, MushlingEntity.createAttributes());
-        FabricDefaultAttributeRegistry.register(SolarisEntities.MONSTROSITREE, MonstrositreeEntity.createAttributes());
+
     }
 
     protected void stackingEffect(LivingEntity livingEntity, RegistryEntry<StatusEffect> statusEffect, int maxStacks, int startDuration, int durationIncrement, boolean printDebug) {
