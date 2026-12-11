@@ -22,6 +22,7 @@ import net.minecraft.util.Hand;
 import net.minecraft.world.LocalDifficulty;
 import net.minecraft.world.ServerWorldAccess;
 import net.minecraft.world.World;
+import net.solarelixir.solaris.TelumSolaris;
 import net.solarelixir.solaris.item.SolarisItems;
 import org.jetbrains.annotations.Nullable;
 
@@ -112,28 +113,33 @@ public class TreelingEntity extends AnimalEntity {
     public ActionResult interactMob(PlayerEntity player, Hand hand) {
         ItemStack itemStack = player.getMainHandStack();
 
-        if (itemStack.isIn(ItemTags.AXES) && !this.getWorld().isClient) {
-            if (getTypeVariant() == 0) {
-                setVariant(TreelingVariant.byId(1));
+        if (!this.getWorld().isClient) {
+            if (itemStack.isIn(ItemTags.AXES) && getTypeVariant() == 0) {
+
                 if (!player.isCreative()) {
                     itemStack.damage(1, player, getSlotForHand(hand));
                 }
-                this.playSound(SoundEvents.ITEM_AXE_STRIP, 1.0f, 1.0f);
+
+                this.playSound(SoundEvents.ITEM_AXE_STRIP);
                 this.dropItem(SolarisItems.WOODLAND_BARK);
+
+                setVariant(TreelingVariant.byId(1));
+                return ActionResult.SUCCESS;
+            }
+
+            if ((itemStack.isOf(Items.BONE_MEAL) || itemStack.isOf(SolarisItems.WOODLAND_BARK)) && getTypeVariant() == 1) {
+
+                if (!player.isCreative()) {
+                    itemStack.decrement(1);
+                }
+
+                this.playSound(SoundEvents.ITEM_BONE_MEAL_USE);
+
+                setVariant(TreelingVariant.byId(0));
                 return ActionResult.SUCCESS;
             }
         }
 
-        if ((itemStack.isOf(Items.BONE_MEAL) || itemStack.isOf(SolarisItems.WOODLAND_BARK)) && !this.getWorld().isClient) {
-            if (getTypeVariant() == 1) {
-                setVariant(TreelingVariant.byId(0));
-                if (!player.isCreative()) {
-                    itemStack.decrement(1);
-                }
-                this.playSound(SoundEvents.ITEM_BONE_MEAL_USE);
-                return ActionResult.SUCCESS;
-            }
-        }
         return super.interactMob(player, hand);
     }
 

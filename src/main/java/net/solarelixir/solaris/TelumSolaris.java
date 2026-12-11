@@ -38,10 +38,10 @@ public class TelumSolaris implements ModInitializer {
         SolarisStatusEffects.registerEffects();
 
         SolarisEntities.registerModEntities();
-
         FabricDefaultAttributeRegistry.register(SolarisEntities.TREELING, TreelingEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(SolarisEntities.MUSHLING, MushlingEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(SolarisEntities.MONSTROSITREE, MonstrositreeEntity.createAttributes());
+
         SolarisWorldGeneration.generateModWorldGen();
 
         AttackEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
