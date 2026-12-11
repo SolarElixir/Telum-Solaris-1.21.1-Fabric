@@ -24,7 +24,8 @@ public class SolarisEntities {
     public static EntityType<MonstrositreeEntity> MONSTROSITREE = Registry.register(Registries.ENTITY_TYPE,
             Identifier.of(TelumSolaris.MOD_ID, "monstrositree"),
             EntityType.Builder.create(MonstrositreeEntity::new, SpawnGroup.CREATURE)
-                    .dimensions(2f, 4f).build());
+                    .dimensions(2f, 4f)
+                    .maxTrackingRange(16).build());
 
 
     public static void registerModEntities() {
