@@ -1,7 +1,7 @@
 {
 	"schemaVersion": 1,
 	"id": "solaris",
-	"version": "1.0.1",
+	"version": "${version}",
 	"name": "Telum Solaris - At the Forest's Edge",
 	"description": "My first ever mod aiming to improve weaponry in Minecraft",
 	"authors": [
@@ -29,12 +29,12 @@
 	"mixins": [
 		"solaris.mixins.json"
 	],
-	"depends": {
-		"fabricloader": ">=0.16.10",
-		"minecraft": "~1.21.1",
-		"java": ">=21",
-		"fabric-api": "*"
-	},
+    "depends": {
+      "fabricloader": ">=0.15.11",
+      "minecraft": "~1.21",
+      "java": ">=21",
+      "fabric-api": "*"
+    },
 
 	"suggests": {
 		"another-mod": "*"
