@@ -9,7 +9,7 @@ import net.minecraft.util.Identifier;
 import net.solarelixir.solaris.TelumSolaris;
 
 public class SolarisTags {
-    public static class Blocks{
+    public static class Blocks {
 
         public static final TagKey<Block> NEEDS_NETHERITE_TOOL = createTag("needs_netherite_tool");
         public static final TagKey<Block> INCORRECT_FOR_NETHERITE_TOOLS = createTag("incorrect_for_netherite_tools");
@@ -21,7 +21,7 @@ public class SolarisTags {
             return TagKey.of(RegistryKeys.BLOCK, Identifier.of(TelumSolaris.MOD_ID, name));
         }
     }
-    public static class Items{
+    public static class Items {
 
         public static final TagKey<Item> IS_STEEL_WEAPON = createTag("is_steel_weapon");
         public static final TagKey<Item> IS_JADE_WEAPON = createTag("is_jade_weapon");
@@ -35,6 +35,7 @@ public class SolarisTags {
         public static final TagKey<Item> IS_SHIELD = createTag("is_shield");
         public static final TagKey<Item> IS_BOW_ITEM = createTag("is_bow_item");
         public static final TagKey<Item> TWO_HANDED = createTag("two_handed");
+        public static final TagKey<Item> IS_WOODLAND = createTag("is_woodland");
 
         private static TagKey<Item> createTag(String name){
             return TagKey.of(RegistryKeys.ITEM, Identifier.of(TelumSolaris.MOD_ID, name));

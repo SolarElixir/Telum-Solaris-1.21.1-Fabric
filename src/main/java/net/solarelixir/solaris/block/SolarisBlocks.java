@@ -14,7 +14,7 @@ import net.minecraft.util.Identifier;
 import net.minecraft.util.math.intprovider.UniformIntProvider;
 import net.solarelixir.solaris.TelumSolaris;
 
-public class ModBlocks {
+public class SolarisBlocks {
 
     //Jade Blocks
     public static final Block DEEPSLATE_JADE_ORE = registerBlock("deepslate_jade_ore",

@@ -29,7 +29,6 @@ public class TreelingModel<T extends TreelingEntity> extends SinglePartEntityMod
         ModelPartData treeling = modelPartData.addChild("treeling", ModelPartBuilder.create(), ModelTransform.pivot(0.0F, 24.0F, 0.0F));
         ModelPartData head = treeling.addChild("head", ModelPartBuilder.create().uv(0, 0).cuboid(-4.0F, -4.0F, -4.0F, 8.0F, 8.0F, 8.0F, new Dilation(0.0F)), ModelTransform.pivot(0.0F, -8.0F, 0.0F));
 
-
         treeling.addChild("left_leg", ModelPartBuilder.create().uv(0, 16).cuboid(-4.0F, -4.0F, -2.0F, 4.0F, 4.0F, 4.0F), ModelTransform.pivot(0.0F, 0.0F, 0.0F));
         treeling.addChild("right_leg", ModelPartBuilder.create().uv(16, 16).cuboid(-2.0F, 0.0F, -2.0F, 4.0F, 4.0F, 4.0F), ModelTransform.pivot(2.0F, -4.0F, 0.0F));
         treeling.addChild("head", ModelPartBuilder.create().uv(0, 0).cuboid(-4.0F, -4.0F, -4.0F, 8.0F, 8.0F, 8.0F), ModelTransform.pivot(0.0F, -8.0F, 0.0F));

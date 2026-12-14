@@ -110,7 +110,7 @@ public class SolarisItems {
                 tooltip.add(Text.translatable("tooltip.solaris.ruby_armor1"));
                 super.appendTooltip(stack, context, tooltip, type);}});
 
-    //Sapphire
+        //Sapphire
         public static final Item IMPURE_SAPPHIRE_CHUNK = registerItem("impure_sapphire_chunk", new Item(new Item.Settings()));
         public static final Item REFINED_SAPPHIRE = registerItem("refined_sapphire", new Item(new Item.Settings()));
         public static final Item FLAWLESS_SAPPHIRE = registerItem("flawless_sapphire", new Item(new Item.Settings()));
@@ -129,7 +129,7 @@ public class SolarisItems {
             .attributeModifiers(SwordItem.createAttributeModifiers(SolarisToolMaterials.SAPPHIRE, scytheDamage, verySlowAttackSpeed))));
         public static final Item SAPPHIRE_SHIELD = registerItem("sapphire_shield", new ShieldItem(new Item.Settings().maxDamage(2512)));
 
-    //Topaz
+        //Topaz
         public static final Item IMPURE_TOPAZ_CHUNK = registerItem("impure_topaz_chunk", new Item(new Item.Settings()));
         public static final Item REFINED_TOPAZ = registerItem("refined_topaz", new Item(new Item.Settings()));
         public static final Item FLAWLESS_TOPAZ = registerItem("flawless_topaz", new Item(new Item.Settings()));
@@ -148,7 +148,7 @@ public class SolarisItems {
             .attributeModifiers(SwordItem.createAttributeModifiers(SolarisToolMaterials.TOPAZ, scytheDamage, verySlowAttackSpeed))));
 
 
-    //Onyx
+        //Onyx
         public static final Item IMPURE_ONYX_CHUNK = registerItem("impure_onyx_chunk", new Item(new Item.Settings()));
         public static final Item REFINED_ONYX = registerItem("refined_onyx", new Item(new Item.Settings()));
         public static final Item FLAWLESS_ONYX = registerItem("flawless_onyx", new Item(new Item.Settings()));
@@ -175,7 +175,7 @@ public class SolarisItems {
         public static final Item ONYX_BOOTS = registerItem("onyx_boots", new ArmorItem(SolarisArmorMaterials.ONYX_ARMOR_MATERIAL, ArmorItem.Type.BOOTS, new Item.Settings()
                 .maxDamage(ArmorItem.Type.BOOTS.getMaxDamage(42))));
 
-    //Opal
+        //Opal
         public static final Item IMPURE_OPAL_CHUNK = registerItem("impure_opal_chunk", new Item(new Item.Settings()));
         public static final Item REFINED_OPAL = registerItem("refined_opal", new Item(new Item.Settings()));
         public static final Item FLAWLESS_OPAL = registerItem("flawless_opal", new Item(new Item.Settings()));
@@ -194,7 +194,7 @@ public class SolarisItems {
         public static final Item OPAL_SCYTHE = registerItem("opal_scythe", new SwordItem(SolarisToolMaterials.OPAL, new Item.Settings()
                 .attributeModifiers(SwordItem.createAttributeModifiers(SolarisToolMaterials.OPAL, scytheDamage, verySlowAttackSpeed))));
 
-    //Jade
+        //Jade
         public static final Item IMPURE_JADE_CHUNK = registerItem("impure_jade_chunk", new Item(new Item.Settings()));
         public static final Item REFINED_JADE = registerItem("refined_jade", new Item(new Item.Settings()));
         public static final Item FLAWLESS_JADE = registerItem("flawless_jade", new Item(new Item.Settings()));
@@ -256,7 +256,7 @@ public class SolarisItems {
             tooltip.add(Text.translatable("tooltip.solaris.spacer"));
             super.appendTooltip(stack, context, tooltip, type);}});
 
-    public static final Item ENERGIZED_JADE_SWORD = registerItem("energized_jade_sword", new SwordItem(SolarisToolMaterials.ENERGIZED_JADE, new Item.Settings()
+        public static final Item ENERGIZED_JADE_SWORD = registerItem("energized_jade_sword", new SwordItem(SolarisToolMaterials.ENERGIZED_JADE, new Item.Settings()
                 .attributeModifiers(SwordItem.createAttributeModifiers(SolarisToolMaterials.ENERGIZED_JADE, swordDamage, mediumAttackSpeed))));
 
         public static final Item ENERGIZED_JADE_HELMET = registerItem("energized_jade_helmet", new SolarisArmorItem(SolarisArmorMaterials.ENERGIZED_JADE_ARMOR_MATERIAL, ArmorItem.Type.HELMET, new Item.Settings()
@@ -298,11 +298,11 @@ public class SolarisItems {
             tooltip.add(Text.translatable("tooltip.solaris.spacer"));
             super.appendTooltip(stack, context, tooltip, type);}});
 
-        public static final Item BROKEN_SPEAR = registerItem("broken_spear", new Item(new Item.Settings()));
+        //public static final Item BROKEN_SPEAR = registerItem("broken_spear", new Item(new Item.Settings()));
 
-        public static final Item DUSTWORM_LONGBOW = registerItem("dustworm_longbow", new BowItem(new Item.Settings().maxDamage(500)));
-        public static final Item REINFORCED_BOTTLE = registerItem("reinforced_bottle", new Item(new Item.Settings().maxCount(64)));
-        public static final Item THUNDER_BOTTLE = registerItem("thunder_bottle", new Item(new Item.Settings().maxCount(16)));
+        //public static final Item DUSTWORM_LONGBOW = registerItem("dustworm_longbow", new BowItem(new Item.Settings().maxDamage(500)));
+        //public static final Item REINFORCED_BOTTLE = registerItem("reinforced_bottle", new Item(new Item.Settings().maxCount(64)));
+        //public static final Item THUNDER_BOTTLE = registerItem("thunder_bottle", new Item(new Item.Settings().maxCount(16)));
         public static final Item BLACKWIND_SPEAR = registerItem("blackwind", new Blackwind(new Item.Settings().maxCount(1).maxDamage(1024)));
 
     //Steel
@@ -331,16 +331,16 @@ public class SolarisItems {
                 new Item.Settings().maxDamage(ArmorItem.Type.BOOTS.getMaxDamage(19))));
         // ~
 
-        public static final Item AMETHYST_HALBERD = registerItem("amethyst_halberd", new SwordItem(SolarisToolMaterials.ONYX, new Item.Settings()
-                .attributeModifiers(SwordItem.createAttributeModifiers(SolarisToolMaterials.ONYX, scytheDamage, verySlowAttackSpeed))));
+        //public static final Item AMETHYST_HALBERD = registerItem("amethyst_halberd", new SwordItem(SolarisToolMaterials.ONYX, new Item.Settings()
+        //        .attributeModifiers(SwordItem.createAttributeModifiers(SolarisToolMaterials.ONYX, scytheDamage, verySlowAttackSpeed))));
 
 
         public static final Item SCARLETT = registerItem("scarlett", new Item(new Item.Settings()));
         public static final Item SCARLETT_HAZE = registerItem("scarlett_haze", new ScarlettHaze(SolarisToolMaterials.ONYX, new Item.Settings()
                 .attributeModifiers(SwordItem.createAttributeModifiers(SolarisToolMaterials.ONYX, swordDamage, mediumAttackSpeed))));
 
-        public static final Item ASTRAL_FORCE = registerItem("astral_force", new SwordItem(SolarisToolMaterials.RELIC, new Item.Settings()
-                .attributeModifiers(SwordItem.createAttributeModifiers(SolarisToolMaterials.RELIC, swordDamage, mediumAttackSpeed))));
+        //public static final Item ASTRAL_FORCE = registerItem("astral_force", new SwordItem(SolarisToolMaterials.RELIC, new Item.Settings()
+        //        .attributeModifiers(SwordItem.createAttributeModifiers(SolarisToolMaterials.RELIC, swordDamage, mediumAttackSpeed))));
 
         public static final Item WOODLAND_BARK = registerItem("woodland_bark", new Item(new Item.Settings()));
         public static final Item WOODLAND_DAGGER = registerItem("woodland_dagger", new SwordItem(SolarisToolMaterials.WOODLAND, new Item.Settings()
@@ -358,8 +358,8 @@ public class SolarisItems {
         public static final Item MONSTROSITREE_SPAWN_EGG = registerItem("monstrositree_spawn_egg",
                 new SpawnEggItem(SolarisEntities.MONSTROSITREE, 0x784318, 0x5CC736, new Item.Settings()));
 
-        public static final Item MUSH_HELM = registerItem("mush_helm", new ArmorItem(SolarisArmorMaterials.MUSH_ARMOR_MATERIAL, ArmorItem.Type.HELMET,
-                new Item.Settings().maxDamage(ArmorItem.Type.HELMET.getMaxDamage(3))));
+        //public static final Item MUSH_HELM = registerItem("mush_helm", new ArmorItem(SolarisArmorMaterials.MUSH_ARMOR_MATERIAL, ArmorItem.Type.HELMET,
+        //        new Item.Settings().maxDamage(ArmorItem.Type.HELMET.getMaxDamage(3))));
 
         public static final Item FOREST_ESSENCE = registerItem("forest_essence", new Item(new Item.Settings()));
 
@@ -416,8 +416,8 @@ public class SolarisItems {
             entries.addAfter(REFINED_RUBY, FLAWLESS_RUBY);
             entries.addAfter(FLAWLESS_RUBY, RUBY_TOKEN);
 
-            entries.add(REINFORCED_BOTTLE);
-            entries.add(THUNDER_BOTTLE);
+            //entries.add(REINFORCED_BOTTLE);
+            //entries.add(THUNDER_BOTTLE);
 
             //Essences
             entries.add(FOREST_ESSENCE);
@@ -533,15 +533,15 @@ public class SolarisItems {
             entries.add(WOODLAND_DAGGER);
             entries.add(WOODLAND_LONGSWORD);
 
-            entries.add(DUSTWORM_LONGBOW);
+            //entries.add(DUSTWORM_LONGBOW);
             entries.addAfter(Items.BOW, LONGBOW);
             entries.addAfter(LONGBOW, WOODLAND_BOW);
 
             entries.add(BLACKWIND_SPEAR);
 
             entries.add(SCARLETT_HAZE);
-            entries.add(AMETHYST_HALBERD);
-            entries.add(ASTRAL_FORCE);
+            //entries.add(AMETHYST_HALBERD);
+            //entries.add(ASTRAL_FORCE);
 
         });
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS).register(entries -> {

@@ -6,19 +6,25 @@ import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.boss.BossBar;
 import net.minecraft.entity.boss.ServerBossBar;
+import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.data.DataTracker;
+import net.minecraft.entity.data.TrackedData;
+import net.minecraft.entity.data.TrackedDataHandlerRegistry;
 import net.minecraft.entity.mob.HostileEntity;
 import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.loot.LootTable;
+import net.minecraft.nbt.NbtCompound;
+import net.minecraft.nbt.NbtElement;
+import net.minecraft.nbt.NbtList;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.text.Text;
 import net.minecraft.world.World;
-import net.solarelixir.solaris.datagen.SolarisEntityLootTableProvider;
+import net.solarelixir.solaris.datagen.SolarisLootTableProvider;
 import net.solarelixir.solaris.entity.ai.goal.MonstrositreeAttackGoal;
 
-import java.util.List;
+import java.util.*;
 
 public class MonstrositreeEntity extends HostileEntity {
     public final AnimationState idleAnimationState = new AnimationState();
@@ -32,20 +38,16 @@ public class MonstrositreeEntity extends HostileEntity {
     public int idleAnimationTimeout = 20;
     public int attackCooldown = 20;
     private int hitFrame;
-    private List<PlayerEntity> attackedBy;
-    private static int attackingPlayers;
+    private Set<UUID> attackingPlayerUUID = new HashSet<>();
+    private int attackingPlayers;
+    private static final TrackedData<Integer> amountOfAttackingPlayers = DataTracker.registerData(MonstrositreeEntity.class, TrackedDataHandlerRegistry.INTEGER);
+    public float attackDamage = 5.0f + (2.5f * attackingPlayers);
 
-    /**
-     * Increases attack damage based on how many players are attacking it.
-     */
-    public static float attackDamage = 5.0f+ (2.5f * attackingPlayers);
+    private final String PLAYER_UUID_KEY = "PlayerUUID";
+    private final String LIST_OF_ATTACKERS_KEY = "ListOfAttackers";
 
     public MonstrositreeEntity(EntityType<? extends HostileEntity> entityType, World world) {
         super(entityType, world);
-    }
-
-    private ServerBossBar bossBar(ServerBossBar serverBossBar) {
-        return serverBossBar;
     }
 
     private final ServerBossBar bossBar = new ServerBossBar(Text.translatable("entity.solaris.monstrositree"),
@@ -66,11 +68,10 @@ public class MonstrositreeEntity extends HostileEntity {
 
     public static DefaultAttributeContainer.Builder createAttributes() {
         return MobEntity.createMobAttributes()
-                ///Based on attacking players, adds max health
-                .add(EntityAttributes.GENERIC_MAX_HEALTH, 200*(1 + attackingPlayers))
+                .add(EntityAttributes.GENERIC_MAX_HEALTH, 200)
                 .add(EntityAttributes.GENERIC_MOVEMENT_SPEED, 0.15)
                 .add(EntityAttributes.GENERIC_KNOCKBACK_RESISTANCE, 1.0f)
-                .add(EntityAttributes.GENERIC_ATTACK_DAMAGE, 0)
+                //.add(EntityAttributes.GENERIC_ATTACK_DAMAGE, 0)
                 .add(EntityAttributes.GENERIC_ATTACK_KNOCKBACK, 0.5)
                 .add(EntityAttributes.GENERIC_FOLLOW_RANGE, 32)
                 .add(EntityAttributes.GENERIC_STEP_HEIGHT, 1.5)
@@ -86,11 +87,10 @@ public class MonstrositreeEntity extends HostileEntity {
         }
     }
 
-    /**
-     *Heals the entity when called
-     */
     private void healWhenNewPlayer() {
-        this.setHealth(this.getHealth()*(1 + attackingPlayers));
+        if (this.attackingPlayers != 1) {
+            this.setHealth(this.getHealth() + this.getMaxHealth());
+        }
     }
 
     private void setupAttackAnimations() { //Works
@@ -119,7 +119,6 @@ public class MonstrositreeEntity extends HostileEntity {
         List<Entity> nearbyEntities = this.getWorld().getEntitiesByClass(Entity.class, this.getBoundingBox().expand(3.0D),
                 entity -> entity != this && entity.isAlive());
 
-
         for (Entity target : nearbyEntities) {
             if (target instanceof PlayerEntity) {
                 target.damage(this.getDamageSources().mobAttack(this), attackDamage);
@@ -135,6 +134,7 @@ public class MonstrositreeEntity extends HostileEntity {
                 this.setupAttackAnimations();
             }
             ++this.handSwingTicks;
+
             if (this.handSwingTicks == this.hitFrame) {
                 performAttackHitbox();
             }
@@ -155,6 +155,7 @@ public class MonstrositreeEntity extends HostileEntity {
     @Override
     protected void initDataTracker(DataTracker.Builder builder) {
         super.initDataTracker(builder);
+        builder.add(amountOfAttackingPlayers, 0);
     }
 
     @Override
@@ -185,22 +186,65 @@ public class MonstrositreeEntity extends HostileEntity {
         return 500;
     }
 
-    /**
-     * Gets the players attacking this entity.
-     */
-    private void attackerDetails() {
-        if (this.getAttacker() instanceof PlayerEntity && !attackedBy.contains(this.getAttacker())) {
-            attackedBy.add((PlayerEntity) this.getAttacker());
-            healWhenNewPlayer();
+    @Override
+    public boolean damage(DamageSource source, float amount) {
+        Entity attacker = source.getAttacker();
+
+        if (attacker instanceof PlayerEntity && !this.getWorld().isClient) {
+            attackingPlayerUUID.add(attacker.getUuid());
+            attackingPlayers = attackingPlayerUUID.size();
+            this.dataTracker.set(amountOfAttackingPlayers, attackingPlayers);
         }
-        for (PlayerEntity i : attackedBy) {
-            ++attackingPlayers;
-        }
+
+        return super.damage(source, amount);
     }
 
     @Override
     protected RegistryKey<LootTable> getLootTableId() {
-        return SolarisEntityLootTableProvider.MONSTROSITREE_LOOT_TABLE;
+        return SolarisLootTableProvider.MONSTROSITREE_LOOT_TABLE;
+    }
+
+    @Override
+    protected void dropLoot(DamageSource damageSource, boolean causedByPlayer) {
+        if (this.attackingPlayerUUID.size() > 1) {
+            for (int i = 0; i < this.attackingPlayerUUID.size(); i++) {
+                super.dropLoot(damageSource, causedByPlayer);
+            }
+        } else {
+            super.dropLoot(damageSource, causedByPlayer);
+        }
+    }
+
+    @Override
+    public void writeCustomDataToNbt(NbtCompound nbt) {
+        super.writeCustomDataToNbt(nbt);
+        NbtList list = new NbtList();
+
+        for (UUID uuid : this.attackingPlayerUUID) {
+            NbtCompound entry = new NbtCompound();
+            entry.putUuid(PLAYER_UUID_KEY, uuid);
+            list.add(entry);
+        }
+
+        nbt.put(LIST_OF_ATTACKERS_KEY, list);
+    }
+
+    @Override
+    public void readCustomDataFromNbt(NbtCompound nbt) {
+        super.readCustomDataFromNbt(nbt);
+
+        this.attackingPlayerUUID.clear();
+        if (nbt.contains(LIST_OF_ATTACKERS_KEY, NbtElement.LIST_TYPE)) {
+            NbtList list = nbt.getList(LIST_OF_ATTACKERS_KEY, NbtElement.COMPOUND_TYPE);
+            for (int i = 0; i < list.size(); i++) {
+                NbtCompound entry = list.getCompound(i);
+                if (entry.containsUuid(PLAYER_UUID_KEY)) {
+                    this.attackingPlayerUUID.add(entry.getUuid(PLAYER_UUID_KEY));
+                }
+            }
+        }
+
+        this.dataTracker.set(amountOfAttackingPlayers, this.attackingPlayerUUID.size());
     }
 }
 

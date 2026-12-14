@@ -1,17 +1,18 @@
 {
 	"schemaVersion": 1,
 	"id": "solaris",
-	"version": "1.0.0pre-3",
-	"name": "Telum Solaris",
+	"version": "${version}",
+	"name": "Telum Solaris - At the Forest's Edge",
 	"description": "My first ever mod aiming to improve weaponry in Minecraft",
 	"authors": [
 		"SolarElixir"
 	],
 	"contact": {
 		"homepage": "https://github.com/SolarElixir",
-		"sources": "https://github.com/SolarElixir/Telum-Solaris-1.21.0-Fabric"
+		"sources": "https://github.com/SolarElixir/Telum-Solaris-1.21.1-Fabric",
+        "issues": "https://discord.gg/3FGsJ2Shcq"
 	},
-	"license": "CC0-1.0",
+	"license": "MIT",
 	"icon": "assets/solaris/icon.png",
 	"environment": "*",
 	"entrypoints": {
@@ -22,19 +23,30 @@
 			"net.solarelixir.solaris.TelumSolarisDataGenerator"
 		],
 		"client": [
-			"net.solarelixir.solaris.solarisClient"
+          "net.solarelixir.solaris.SolarisClient"
 		]
 	},
 	"mixins": [
 		"solaris.mixins.json"
 	],
-	"depends": {
-		"fabricloader": ">=0.16.10",
-		"minecraft": "~1.21.1",
-		"java": ">=21",
-		"fabric-api": "*"
-	},
+    "depends": {
+      "fabricloader": ">=0.15.11",
+      "minecraft": "~1.21",
+      "java": ">=21",
+      "fabric-api": "*"
+    },
+
 	"suggests": {
 		"another-mod": "*"
-	}
+	},
+
+  "custom": {
+    "modmenu" : {
+      "links":{
+        "modmenu.discord": "https://discord.gg/3FGsJ2Shcq",
+        "modmenu.modrinth": "https://modrinth.com/mod/telum-solaris",
+        "modmenu.github": "https://github.com/SolarElixir/Telum-Solaris-1.21.1-Fabric"
+      }
+    }
+  }
 }

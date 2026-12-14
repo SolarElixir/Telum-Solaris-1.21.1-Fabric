@@ -7,20 +7,21 @@ import java.util.ArrayList;
 import java.util.List;
 
 
-public final class ItemInventoryVariants {
+public class ItemInventoryVariants {
     /**
     *Has an icon in first person
     */
-    public static final List<Item> HasIconFirstPerson;
+    public static List<Item> HasIconFirstPerson;
+
     /**
      *Has an icon in first and third person
      */
-    public static final List<Item> HasIconThirdPerson = List.of(
-            SolarisItems.MUSH_HELM
+    public static List<Item> HasIconThirdPerson = List.of(
+            //SolarisItems.MUSH_HELM
     );
 
     static {
-        List<Item> Items = new ArrayList<>(List.of(
+        List<Item> items = new ArrayList<>(List.of(
                 SolarisItems.OPAL_LONGSWORD, SolarisItems.OPAL_HALBERD,
                 SolarisItems.JADE_GREATSWORD, SolarisItems.JADE_HALBERD,
                 SolarisItems.ONYX_GREATSWORD, SolarisItems.ONYX_HALBERD,
@@ -32,8 +33,9 @@ public final class ItemInventoryVariants {
                 SolarisItems.IRON_LONGSWORD, SolarisItems.IRON_HALBERD,
                 SolarisItems.WOODLAND_LONGSWORD
         ));
-        Items.addAll(HasIconThirdPerson);
 
-        HasIconFirstPerson = List.copyOf(Items);
+        items.addAll(HasIconThirdPerson);
+
+        HasIconFirstPerson = List.copyOf(items);
     }
 }

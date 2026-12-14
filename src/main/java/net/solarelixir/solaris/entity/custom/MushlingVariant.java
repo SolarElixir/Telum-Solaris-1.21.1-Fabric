@@ -5,9 +5,9 @@ import java.util.Comparator;
 
 public enum MushlingVariant {
     RED(0),
-    BROWN(1),
-    RED_SCARED(2),
-    BROWN_SCARED(3)
+    BROWN(1)
+    //RED_SCARED(2),
+    //BROWN_SCARED(3)
     ;
 
     private static final MushlingVariant[] BY_ID = Arrays.stream(values()).sorted(Comparator.

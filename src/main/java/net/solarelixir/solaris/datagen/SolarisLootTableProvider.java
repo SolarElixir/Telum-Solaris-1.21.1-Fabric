@@ -2,7 +2,6 @@ package net.solarelixir.solaris.datagen;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.SimpleFabricLootTableProvider;
-import net.minecraft.item.Items;
 import net.minecraft.loot.LootPool;
 import net.minecraft.loot.LootTable;
 import net.minecraft.loot.condition.RandomChanceLootCondition;
@@ -20,10 +19,11 @@ import net.solarelixir.solaris.item.SolarisItems;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.BiConsumer;
 
-public class SolarisEntityLootTableProvider extends SimpleFabricLootTableProvider {
-    public SolarisEntityLootTableProvider(FabricDataOutput output, CompletableFuture<RegistryWrapper.WrapperLookup> registryLookup) {
+public class SolarisLootTableProvider extends SimpleFabricLootTableProvider {
+    public SolarisLootTableProvider(FabricDataOutput output, CompletableFuture<RegistryWrapper.WrapperLookup> registryLookup) {
         super(output, registryLookup, LootContextTypes.ENTITY);
     }
+
 
     public static final RegistryKey<LootTable> MONSTROSITREE_LOOT_TABLE =
             RegistryKey.of(RegistryKeys.LOOT_TABLE, Identifier.of(TelumSolaris.MOD_ID, "monstrositree_loot_table"));
